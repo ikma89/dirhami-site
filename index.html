@@ -1,15 +1,103 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dirhami — درهمي | Money Tracker for the UAE</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#0a1628;color:#fff;text-align:center;padding:60px 20px}
-img{width:140px;border-radius:32px}h1{font-size:48px;margin:20px 0 8px}.ar{color:#d4af37;font-size:28px}
-p{color:#cbd5e1;max-width:560px;margin:16px auto;line-height:1.7}
-.features{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:32px auto;max-width:700px}
-.f{background:#12233f;border:1px solid #1e3a5f;border-radius:16px;padding:16px 20px}
-a{color:#2dd4bf}.soon{display:inline-block;background:#d4af37;color:#0a1628;font-weight:700;padding:12px 28px;border-radius:99px;margin-top:20px}
-footer{margin-top:60px;color:#64748b;font-size:14px}</style></head><body>
-<img src="icon.png" alt="Dirhami icon"><h1>Dirhami</h1><div class="ar">درهمي</div>
-<p>The money app built for the UAE. Bank alerts become expenses you review, salary cycles match your payday, rent cheques, remittances and zakat included. No account. Your data stays on your phone.</p>
-<div class="features"><div class="f">🏦 UAE bank alerts</div><div class="f">📅 Salary cycle</div><div class="f">🏠 Rent cheques</div><div class="f">🌍 Remittance</div><div class="f">🤲 Zakat</div><div class="f">🇦🇪 Arabic / English</div></div>
-<div class="soon">Coming soon to Google Play</div>
-<footer><a href="privacy.html">Privacy Policy</a> · Contact: <a href="mailto:support@dirhami.org">support@dirhami.org</a></footer>
-</body></html>
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirhami — درهمي | Track your money the UAE way</title>
+<meta name="description" content="Dirhami is the UAE money tracker: bank alerts become expenses you review, salary-cycle budgets, rent cheques, remittances and zakat. No account. Data stays on your phone. Android first.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#0d1020;--card:#171b31;--gold:#d9a441;--text:#f5f1e8;--muted:#b9bdd1;--line:#2a3050}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px 48px}
+header{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}.brand img{width:40px;height:40px;border-radius:10px}
+.toggle button{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.toggle button.active{color:#111;background:var(--gold);border-color:var(--gold);font-weight:700}
+.hero{text-align:center;padding:44px 0 28px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.12;margin:0 0 14px}
+.sub{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto 22px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:14px;text-decoration:none;font-weight:700}
+.btn.gold{background:var(--gold);color:#171200}.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.note{color:var(--muted);font-size:14px;margin-top:12px}
+.shots{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:30px 0}
+.shots figure{margin:0;text-align:center}.shots img{width:min(270px,80vw);border-radius:24px;border:1px solid var(--line)}
+.shots figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:18px 0}
+h2{margin:0 0 12px;font-size:24px}p{color:var(--muted)}strong{color:var(--text)}
+ul{color:var(--muted);padding-inline-start:20px}li{margin:8px 0}
+.banks{color:var(--text);font-weight:600}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:28px}footer a{color:var(--gold)}
+[dir=rtl] body{text-align:right}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><img src="icon.png" alt="Dirhami icon"> Dirhami <span lang="ar">درهمي</span></div>
+  <div class="toggle"><button id="btnEn" class="active" onclick="setLang('en')">EN</button> <button id="btnAr" onclick="setLang('ar')">عربي</button></div>
+</header>
+
+<div class="hero">
+  <h1 data-en="Track your money the UAE way." data-ar="تتبّع أموالك على الطريقة الإماراتية."></h1>
+  <p class="sub" data-en="Rent cheques, salary cycle, remittances and zakat — with bank alerts turned into expenses you review. No account. Your data stays on your phone."
+     data-ar="شيكات الإيجار، دورة الراتب، التحويلات والزكاة — مع تحويل تنبيهات البنك إلى مصروفات تراجعها. بدون حساب. بياناتك تبقى على هاتفك."></p>
+  <div class="cta">
+    <a class="btn gold" href="mailto:support@dirhami.org?subject=Notify%20me%20-%20Dirhami%20Android" data-en="Notify me — Android" data-ar="أعلمني — أندرويد"></a>
+    <a class="btn ghost" href="mailto:support@dirhami.org?subject=Notify%20me%20-%20Dirhami%20iPhone" data-en="Notify me — iPhone" data-ar="أعلمني — آيفون"></a>
+  </div>
+  <p class="note" data-en="Android first, iPhone later. One email on launch, no spam." data-ar="أندرويد أولاً، آيفون لاحقاً. رسالة واحدة عند الإطلاق، بدون إزعاج."></p>
+</div>
+
+<div class="shots">
+  <figure><img src="home.png" alt="Dirhami home screen with safe-to-spend and budgets"><figcaption data-en="Safe to spend today, salary-cycle budgets" data-ar="المبلغ الآمن لليوم وميزانيات دورة الراتب"></figcaption></figure>
+  <figure><img src="stats.png" alt="Dirhami salary-cycle statistics screen"><figcaption data-en="Salary split and cycle statistics" data-ar="تقسيم الراتب وإحصائيات الدورة"></figcaption></figure>
+</div>
+
+<section>
+  <h2 data-en="How bank alerts work" data-ar="كيف تعمل تنبيهات البنك"></h2>
+  <p data-en="With your permission, Dirhami reads notification text from supported UAE bank apps on your device and turns it into a draft expense. Nothing is saved until you review it. We never ask for your bank login, password, or full card number, and your notification content is never uploaded."
+     data-ar="بإذنك، يقرأ درهمي نص إشعارات التطبيقات البنكية الإماراتية المدعومة على جهازك ويحوّلها إلى مسودة مصروف. لا يُحفظ شيء قبل مراجعتك. لا نطلب أبداً بيانات دخول البنك أو كلمة المرور أو رقم البطاقة الكامل، ولا يُرفع محتوى إشعاراتك أبداً."></p>
+  <p class="banks" data-en="Supported banks: Al Hilal, Emirates NBD, Liv, Mashreq, FAB, ADCB, ADIB, Dubai Islamic, Emirates Islamic, RAKBANK, CBD, HSBC UAE, Wio."
+     data-ar="البنوك المدعومة: الهلال، الإمارات دبي الوطني، Liv، المشرق، FAB، ADCB، ADIB، دبي الإسلامي، الإمارات الإسلامي، رأس الخيمة، CBD، HSBC الإمارات، Wio."></p>
+</section>
+
+<section>
+  <h2 data-en="Built for UAE money" data-ar="مصمم لأموال الإمارات"></h2>
+  <ul>
+    <li data-en="Salary-cycle budgets that match your payday, not the calendar month" data-ar="ميزانيات دورة راتب تطابق يوم راتبك، لا الشهر الميلادي"></li>
+    <li data-en="Rent cheque tracking with warnings before a cheque is due" data-ar="تتبع شيكات الإيجار مع تحذيرات قبل الاستحقاق"></li>
+    <li data-en="Remittance tracking with your own provider cost comparison" data-ar="تتبع التحويلات مع مقارنة تكلفة مزوديك"></li>
+    <li data-en="Zakat calculator, Arabic and English, official dirham sign" data-ar="حاسبة زكاة، عربي وإنجليزي، علامة الدرهم الرسمية"></li>
+    <li data-en="No account, no ads, works offline — data stays on your phone" data-ar="بدون حساب، بدون إعلانات، يعمل دون اتصال — البيانات على هاتفك"></li>
+  </ul>
+</section>
+
+<section>
+  <h2 data-en="Questions" data-ar="أسئلة"></h2>
+  <p><strong data-en="Is it live yet?" data-ar="هل أُطلق التطبيق؟"></strong><br>
+  <span data-en="Not yet. Android first — tap Notify me above and we will email you once at launch." data-ar="ليس بعد. أندرويد أولاً — اضغط أعلمني وسنرسل لك رسالة واحدة عند الإطلاق."></span></p>
+  <p><strong data-en="Does Dirhami connect to my bank?" data-ar="هل يتصل درهمي ببنكي؟"></strong><br>
+  <span data-en="No. No bank login ever. It only reads bank app notifications you allow, on your phone." data-ar="لا. بدون دخول بنكي أبداً. يقرأ فقط إشعارات تطبيق البنك التي تسمح بها، على هاتفك."></span></p>
+  <p><strong data-en="Where is my data?" data-ar="أين بياناتي؟"></strong><br>
+  <span data-en="On your phone. Backups are files you create and control." data-ar="على هاتفك. النسخ الاحتياطية ملفات تنشئها وتتحكم بها."></span></p>
+</section>
+
+<footer>
+  <p>Contact: <a href="mailto:support@dirhami.org">support@dirhami.org</a> · <a href="/privacy" data-en="Privacy Policy" data-ar="سياسة الخصوصية"></a></p>
+  <p>© 2026 Dirhami — درهمي</p>
+</footer>
+</div>
+<script>
+function setLang(l){
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.dataset[l];});
+  document.getElementById('btnEn').classList.toggle('active',l==='en');
+  document.getElementById('btnAr').classList.toggle('active',l==='ar');
+}
+setLang('en');
+</script>
+</body>
+</html>

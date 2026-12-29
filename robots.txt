@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dirhami.org/sitemap.xml

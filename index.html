@@ -51,8 +51,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:28px}foote
 </div>
 
 <div class="shots">
-  <figure><img src="home.png" alt="Dirhami home screen with safe-to-spend and budgets"><figcaption data-en="Safe to spend today, salary-cycle budgets" data-ar="المبلغ الآمن لليوم وميزانيات دورة الراتب"></figcaption></figure>
-  <figure><img src="stats.png" alt="Dirhami salary-cycle statistics screen"><figcaption data-en="Salary split and cycle statistics" data-ar="تقسيم الراتب وإحصائيات الدورة"></figcaption></figure>
+  <figure><img id="shotHome" src="home.png" alt="Dirhami home screen with safe-to-spend and budgets"><figcaption data-en="Safe to spend today, salary-cycle budgets" data-ar="المبلغ الآمن لليوم وميزانيات دورة الراتب"></figcaption></figure>
+  <figure><img id="shotStats" src="stats.png" alt="Dirhami salary-cycle statistics screen"><figcaption data-en="Salary split and cycle statistics" data-ar="تقسيم الراتب وإحصائيات الدورة"></figcaption></figure>
 </div>
 
 <section>
@@ -96,6 +96,8 @@ function setLang(l){
   document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.dataset[l];});
   document.getElementById('btnEn').classList.toggle('active',l==='en');
   document.getElementById('btnAr').classList.toggle('active',l==='ar');
+  document.getElementById('shotHome').src=(l==='ar')?'home-ar.png':'home.png';
+  document.getElementById('shotStats').src=(l==='ar')?'stats-ar.png':'stats.png';
 }
 setLang('en');
 </script>

@@ -56,6 +56,18 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:28px}foote
   <figure><img id="shotStats" src="stats.png" alt="Dirhami salary-cycle statistics screen"><figcaption data-en="Salary split and cycle statistics" data-ar="تقسيم الراتب وإحصائيات الدورة">Salary split and cycle statistics</figcaption></figure>
 </div>
 
+<section style="text-align:center">
+  <h2 data-en="Try it: safe to spend per day" data-ar="جرّب: المبلغ الآمن للصرف يومياً">Try it: safe to spend per day</h2>
+  <div style="max-width:340px;margin:18px auto;background:linear-gradient(160deg,#1b2142,#0d1020);border:1px solid var(--line);border-radius:36px;padding:22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:start">
+    <div style="display:flex;justify-content:space-between;align-items:center"><strong>Dirhami درهمي</strong><span style="color:var(--gold)">●</span></div>
+    <p style="margin:18px 0 2px" data-en="Safe to spend today" data-ar="آمن للإنفاق اليوم">Safe to spend today</p>
+    <div id="cOut" style="font-size:44px;font-weight:800;color:var(--gold);line-height:1.1"></div>
+    <p id="cSub" style="margin:6px 0 18px"></p>
+    <div id="sliders"></div>
+  </div>
+  <p data-en="Promised money reserved first, the rest divided by days left. In the app it updates itself from your bills, cheques and Tabby/Tamara instalments." data-ar="المال الموعود يُحجز أولاً، والباقي يُقسم على الأيام المتبقية. في التطبيق يتحدث تلقائياً من فواتيرك وشيكاتك وأقساط تابي وتمارا.">Promised money reserved first, the rest divided by days left. In the app it updates itself from your bills, cheques and Tabby/Tamara instalments.</p>
+</section>
+
 <section>
   <h2 data-en="How bank alerts work" data-ar="كيف تعمل تنبيهات البنك">How bank alerts work</h2>
   <p data-en="With your permission, Dirhami reads notification text from supported UAE bank apps on your device and turns it into a draft expense. Nothing is saved until you review it. We never ask for your bank login, password, or full card number, and your notification content is never uploaded."
@@ -100,7 +112,21 @@ function setLang(l){
   document.getElementById('shotHome').src=(l==='ar')?'home-ar.png':'home.png';
   document.getElementById('shotStats').src=(l==='ar')?'stats-ar.png':'stats.png';
 }
-setLang('en');
+var fields=[['cSalary','Salary','الراتب',15000,3000,40000,500],['cRent','Rent cheque','شيك الإيجار',3500,0,12000,250],['cBills','Bills + Tabby/Tamara','الفواتير + تابي/تمارا',1200,0,6000,100],['cRemit','Remittance home','التحويل للأهل',2000,0,10000,250],['cDays','Days until payday','الأيام حتى الراتب',18,1,31,1]];
+var box=document.getElementById('sliders');
+fields.forEach(function(f){var d=document.createElement('div');d.style.margin='14px 0';d.innerHTML='<div style="display:flex;justify-content:space-between;font-size:14px"><span data-en="'+f[1]+'" data-ar="'+f[2]+'">'+f[1]+'</span><strong id="'+f[0]+'V"></strong></div><input id="'+f[0]+'" type="range" min="'+f[4]+'" max="'+f[5]+'" step="'+f[6]+'" value="'+f[3]+'" style="width:100%;accent-color:var(--gold)">';box.appendChild(d);});
+function calc(){
+  var v=function(id){return parseFloat(document.getElementById(id).value)||0};
+  fields.forEach(function(f){document.getElementById(f[0]+'V').textContent=v(f[0]).toLocaleString()+(f[0]==='cDays'?'':' AED')});
+  var left=v('cSalary')-v('cRent')-v('cBills')-v('cRemit');
+  var per=Math.max(0,left/Math.max(1,v('cDays')));
+  var ar=document.documentElement.lang==='ar';
+  document.getElementById('cOut').textContent=per.toFixed(2);
+  document.getElementById('cSub').textContent=(ar?'درهم / يوم · المتبقي ':'AED / day · Left ')+left.toLocaleString()+' AED · '+(ar?'المخصّص ':'Set aside ')+(v('cRent')+v('cBills')+v('cRemit')).toLocaleString()+' AED';
+}
+fields.forEach(function(f){document.getElementById(f[0]).addEventListener('input',calc)});
+calc();
+setLang('en');calc();
 </script>
 </body>
 </html>
